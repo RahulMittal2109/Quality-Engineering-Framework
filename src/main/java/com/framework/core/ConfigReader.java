@@ -37,4 +37,12 @@ public class ConfigReader {
 
         return value;
     }
+
+    public static String getRequired(String key) {
+        String value = get(key);
+        if (value == null || value.isBlank() || value.matches("\\$\\{[^}]+\\}")) {
+            throw new IllegalStateException("Required configuration is missing: " + key);
+        }
+        return value;
+    }
 }

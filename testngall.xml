@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM
+        "https://testng.org/testng-1.0.dtd">
+<suite name="Complete Quality Engineering Suite">
+    <suite-files>
+        <suite-file path="testngui.xml"/>
+        <suite-file path="testngapi.xml"/>
+        <suite-file path="testngdb.xml"/>
+        <suite-file path="testngperformance.xml"/>
+        <suite-file path="testngload.xml"/>
+    </suite-files>
+</suite>

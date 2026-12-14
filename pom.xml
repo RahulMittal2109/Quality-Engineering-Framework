@@ -7,12 +7,14 @@
     <version>1.0</version>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
 
         <selenium.version>4.35.0</selenium.version>
         <restassured.version>5.5.0</restassured.version>
         <testng.version>7.11.0</testng.version>
+        <opentelemetry.version>1.54.1</opentelemetry.version>
+        <allure.version>2.29.1</allure.version>
+        <testng.suiteXmlFile>testngui.xml</testng.suiteXmlFile>
     </properties>
 
     <dependencies>
@@ -36,7 +38,6 @@
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
-            <scope>test</scope>
         </dependency>
 
         <!-- RestAssured -->
@@ -65,6 +66,25 @@
             <groupId>com.aventstack</groupId>
             <artifactId>extentreports</artifactId>
             <version>5.1.2</version>
+        </dependency>
+
+        <!-- Allure reporting -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <version>${allure.version}</version>
+        </dependency>
+
+        <!-- OpenTelemetry tracing -->
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-sdk</artifactId>
+            <version>${opentelemetry.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-exporter-otlp</artifactId>
+            <version>${opentelemetry.version}</version>
         </dependency>
 
         <!-- MySQL -->
@@ -110,8 +130,11 @@
 
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>${testng.suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <allure.results.directory>reports/allure-results</allure.results.directory>
+                    </systemPropertyVariables>
                 </configuration>
 
             </plugin>
@@ -119,5 +142,38 @@
         </plugins>
 
     </build>
+
+    <profiles>
+        <profile>
+            <id>api-tests</id>
+            <properties>
+                <testng.suiteXmlFile>testngapi.xml</testng.suiteXmlFile>
+            </properties>
+        </profile>
+        <profile>
+            <id>db-tests</id>
+            <properties>
+                <testng.suiteXmlFile>testngdb.xml</testng.suiteXmlFile>
+            </properties>
+        </profile>
+        <profile>
+            <id>performance-tests</id>
+            <properties>
+                <testng.suiteXmlFile>testngperformance.xml</testng.suiteXmlFile>
+            </properties>
+        </profile>
+        <profile>
+            <id>load-tests</id>
+            <properties>
+                <testng.suiteXmlFile>testngload.xml</testng.suiteXmlFile>
+            </properties>
+        </profile>
+        <profile>
+            <id>all-tests</id>
+            <properties>
+                <testng.suiteXmlFile>testngall.xml</testng.suiteXmlFile>
+            </properties>
+        </profile>
+    </profiles>
 
 </project>

@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM
+        "https://testng.org/testng-1.0.dtd">
+<suite name="API Automation Suite" parallel="classes" thread-count="5">
+    <listeners>
+        <listener class-name="com.framework.reporting.ExtentListener"/>
+    </listeners>
+    <test name="EventHub API Tests">
+        <classes>
+            <class name="com.framework.tests.api.AuthAPITest"/>
+            <class name="com.framework.tests.api.EventAPITest"/>
+            <class name="com.framework.tests.api.BookingAPITest"/>
+            <class name="com.framework.tests.api.HealthAPITest"/>
+            <class name="com.framework.tests.api.ConfigAPITest"/>
+        </classes>
+    </test>
+</suite>

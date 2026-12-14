@@ -1,4 +1,13 @@
 target/
+reports/
+allure-results/
+allure-report/
+screenshots/
+logs/
+test-output/
+.env
+.env.*
+src/test/resources/testdata/users.xlsx
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

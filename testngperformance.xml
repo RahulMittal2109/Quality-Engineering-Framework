@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM
+        "https://testng.org/testng-1.0.dtd">
+<suite name="EventHub Performance Suite">
+    <listeners>
+        <listener class-name="com.framework.reporting.ExtentListener"/>
+    </listeners>
+    <test name="Normal Performance Tests">
+        <classes>
+            <class name="com.framework.tests.performance.EventHubPerformanceTest"/>
+        </classes>
+    </test>
+</suite>
